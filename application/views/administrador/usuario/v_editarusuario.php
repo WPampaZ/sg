@@ -2,7 +2,7 @@
   <input type="hidden" name ="id" value="<?php echo $id ?>">
       <div class="form-group has-feedback">
         <label>Nombres</label></br>
-        <input type="text" name="nombre" class="form-control" placeholder="Nombres" value="<?php ;echo $nombre ?>">
+        <input type="text" name="nombre" class="form-control" placeholder="Nombres" value="<?php echo $nombre ?>">
         <span class="glyphicon glyphicon-user form-control-feedback"></span>
       </div>
       <div class="form-group has-feedback">

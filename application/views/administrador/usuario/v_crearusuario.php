@@ -38,8 +38,8 @@
         <input type="text" name="login" class="form-control" placeholder="login">
         <span class="glyphicon glyphicon-envelope form-control-feedback"></span>
       </div>
-      ><div class="form-group has-feedback">
-        <label>Contraseña</label></br>
+      <div class="form-group has-feedback">
+        <label>Contrasena</label></br>
         <input type="password" name="contrasenia" class="form-control" placeholder="Password">
         <span class="glyphicon glyphicon-lock form-control-feedback"></span>
       </div>

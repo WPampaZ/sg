@@ -34,7 +34,7 @@
   </div>
   <!-- /.login-logo -->
   <div class="login-box-body">
-    <p class="login-box-msg">Iniciar Sección</p>
+    <p class="login-box-msg">Iniciar Sesion</p>
 
     <form action="<?php echo base_url()?>index.php/auth/login_action" method="post">
       <div class="form-group has-feedback">
@@ -55,7 +55,7 @@
         </div>
         <!-- /.col -->
         <div class="col-xs-4">
-          <button type="submit" name="sign_in" class="btn btn-primary btn-block btn-flat">Registrarse</button>
+          <button type="submit" name="sign_in" class="btn btn-primary btn-block btn-flat">Iniciar Sesion</button>
         </div>
         <!-- /.col -->
       </div>

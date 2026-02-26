@@ -40,7 +40,7 @@ class Auth extends CI_Controller {
 		$recontrasenia=$this->input->post('recontrasenia');
 
 		if($contrasenia!=$recontrasenia){
-			echo "<script> alert('Los contraseña no coencide')</script>";
+			echo "<script> alert('Las contrasenas no coinciden')</script>";
 			$this->register();
 		}else{
 			$data=array(
@@ -55,10 +55,11 @@ class Auth extends CI_Controller {
 				
 			$result=$this->model->simpan('usuario',$data);
 				if($result > 0){
-					echo "<script> alert('Datos guardados con éxito')</script>";
+					echo "<script> alert('Datos guardados con exito'); window.location.href='".base_url()."index.php/auth';</script>";
 
 				}else{
-					echo "<script> alert(Datos no pudieron guardar')</script>";
+					echo "<script> alert('Datos no pudieron guardar')</script>";
+					$this->register();
 				}
 		}
 	}
@@ -66,9 +67,9 @@ class Auth extends CI_Controller {
 	public function login_action(){
 		$login=$this->input->post('login');
 		$contrasenia=$this->input->post('contrasenia');		
-		$check_login_r=$this->model->getLogin($login,$contrasenia)->num_rows();
-		if($check_login_r>0){
-			$datauser=$this->model->getlogin($login,$contrasenia)->row_array();
+		$result=$this->model->getLogin($login,$contrasenia);
+		if($result->num_rows()>0){
+			$datauser=$result->row_array();
 			$sessions = array(
 				'id'=>$datauser['id'],
 				'login'=>$datauser['login'],

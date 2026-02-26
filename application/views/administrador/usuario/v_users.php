@@ -5,14 +5,13 @@
 <h3>Lista de Usuarios</h3>
 <table class="table table-bordered">
   <thead>
-    <th>N°</th>
+    <th>N</th>
     <th>Id</th>
-    <th>Nommbre</th>
+    <th>Nombre</th>
     <th>Apellido Paterno</th>
     <th>Apellido Materno</th>
-    <th>N° DNI</th>
+    <th>N DNI</th>
     <th>Login</th>
-    <th>Contraseña</th>
     <th>Telefono</th>
     <th>Activo</th>
     <th>Especialidad</th>
@@ -29,7 +28,6 @@
       <td><?php echo $k['ap_materno'];?> </td>
       <td><?php echo $k['dni'];?> </td>
       <td><?php echo $k['login'];?> </td>
-      <td><?php echo $k['contrasenia'];?> </td>
       <td><?php echo $k['telefono'];?> </td>  
       <td><?php echo $k['estado'];?> </td>
       <td><?php echo $k['especialidad'];  ?> </td>
@@ -38,11 +36,11 @@
         </a>
         </td>
       <td>
-        <button class="btn btn-danger">
+        <a href="<?php echo base_url('index.php/administrador/eliminarusuario/'.$k['id'])?>" class="btn btn-danger" onclick="return confirm('Esta seguro de eliminar este usuario?')">
           <span class="fa fa-trash"></span>
-        </button>
+        </a>
         </td>
     </tr>
-    </tbody>
 <?php } ?>
+  </tbody>
 </table>

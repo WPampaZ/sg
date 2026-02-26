@@ -13,12 +13,15 @@ class Model extends CI_Model{
 		return $this->db->update($tabel,$data,$where);
 	}
 
-	public function getUsers($where=''){
-		return $this->db->query("SELECT * FROM usuario",$where);
+	public function getUsers($where=array()){
+		if(!empty($where)){
+			$this->db->where($where);
+		}
+		return $this->db->get('usuario');
 	}
 
 	public function getLogin($login,$contrasenia){
-		return $this->db->query("SELECT * FROM usuario WHERE login='$login' AND contrasenia='".md5($contrasenia)."'");
+		return $this->db->query("SELECT * FROM usuario WHERE login=? AND contrasenia=?", array($login, md5($contrasenia)));
 	}
 
 }

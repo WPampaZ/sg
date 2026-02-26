@@ -43,7 +43,7 @@ class Administrador extends  CI_Controller{
 	}
 
 	public function guardarusuario()
-	{	if(!S_POST['simpan']){
+	{	if(!$_POST['simpan']){
 			redirect('administrador');
 		}
 		$nombre=$this->input->post('nombre');
@@ -86,10 +86,15 @@ class Administrador extends  CI_Controller{
 	{	if($this->uri->segment(3)==null){
 			echo "<script> alert('no se tiene ID ".$kode." ')</script>";
 			$this->index(); 
+			return;
 		}
-		echo "<script> alert('Su id es: ".$kode." ')</script>";
-		$usuario = $this->model->getusers("WHERE id='$kode';")->row_array();
-		echo "<script> alert('".$kode."')</script>";
+		$kode = intval($kode);
+		$usuario = $this->model->getusers(array('id'=>$kode))->row_array();
+		if(empty($usuario)){
+			echo "<script> alert('Usuario no encontrado')</script>";
+			$this->index();
+			return;
+		}
 		$data = array(
 		'title'=>'Usuario',
 		'title_level'=>'Data Usuario',
@@ -143,15 +148,31 @@ class Administrador extends  CI_Controller{
 				
 			$result=$this->model->update('usuario',$data,array('id'=>$id));
 				if($result == 1){
-					echo $id;
-					echo " <script> alert('Datos guardados con éxito')</script>";
+					echo "<script> alert('Datos guardados con exito')</script>";
 					$this->index();
 
 				}else{
 					echo "<script>alert('Datos no pudieron guardar')</script>";
-					$this->editarusuario();
+					$this->editarusuario($id);
 				}
 		//}
+	}
+
+	public function eliminarusuario($id=0)
+	{
+		if($this->uri->segment(3)==null || $id==0){
+			echo "<script>alert('No se tiene ID para eliminar')</script>";
+			$this->index();
+			return;
+		}
+		$id = intval($id);
+		$result = $this->model->hapus('usuario', array('id'=>$id));
+		if($result){
+			echo "<script>alert('Usuario eliminado con exito')</script>";
+		}else{
+			echo "<script>alert('No se pudo eliminar el usuario')</script>";
+		}
+		$this->index();
 	}
 }
 

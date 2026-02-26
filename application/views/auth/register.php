@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
-  <title>AdminLTE 2 | Registration Page</title>
+  <title>SistemaSDS | Registro</title>
   <!-- Tell the browser to be responsive to screen width -->
   <meta content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" name="viewport">
   <!-- Bootstrap 3.3.7 -->
@@ -30,11 +30,11 @@
 <body class="hold-transition register-page">
 <div class="register-box">
   <div class="register-logo">
-    <a href="../../index2.html"><b>Admin</b>LTE</a>
+    <a href="<?php echo base_url()?>"><b>Sistema</b>SDS</a>
   </div>
 
   <div class="register-box-body">
-    <p class="login-box-msg">Register a new membership</p>
+    <p class="login-box-msg">Registrar nueva cuenta</p>
 
     <form action="<?php echo base_url()?>index.php/auth/reg_action" method="post">
       <div class="form-group has-feedback">
@@ -74,7 +74,7 @@
         <span class="glyphicon glyphicon-lock form-control-feedback"></span>
       </div>
       <div class="form-group has-feedback">
-        <input type="password" name="recontrasenia" class="form-control" placeholder="Retype password">
+        <input type="password" name="recontrasenia" class="form-control" placeholder="Repetir contrasena">
         <span class="glyphicon glyphicon-log-in form-control-feedback"></span>
       </div>
       <div class="row">
@@ -87,13 +87,13 @@
         </div>
         <!-- /.col -->
         <div class="col-xs-4">
-          <button type="submit" name="register" class="btn btn-primary btn-block btn-flat">Register</button>
+          <button type="submit" name="register" class="btn btn-primary btn-block btn-flat">Registrar</button>
         </div>
         <!-- /.col -->
       </div>
     </form>
 
-    <a href="login.html" class="text-center">I already have a membership</a>
+    <a href="<?php echo base_url()?>index.php/auth" class="text-center">Ya tengo una cuenta</a>
   </div>
   <!-- /.form-box -->
 </div>
